@@ -1,4 +1,14 @@
-export default function Task({ text, completed, onDelete, onToggle }) {
+import { Link } from 'react-router-dom';
+
+export default function Task({
+  id,
+  text,
+  priority,
+  date,
+  completed,
+  onDelete,
+  onToggle,
+}) {
   return (
     <li
       style={{
@@ -7,7 +17,15 @@ export default function Task({ text, completed, onDelete, onToggle }) {
       }}
     >
       <input type="checkbox" checked={completed} onChange={onToggle} />
-      {text}
+      <span>
+        <Link to={`/tareas/${id}`}>{text}</Link>
+        {(priority || date) && (
+          <small>
+            {priority && ` · Prioridad: ${priority}`}
+            {date && ` · Fecha: ${date}`}
+          </small>
+        )}
+      </span>
       <button onClick={onDelete}>Borrar</button>
     </li>
   );
